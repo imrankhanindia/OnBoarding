@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Mutahida Employee Handbook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .company-logo {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .company-logo i {
+            font-size: 2.5rem;
+        }
+        
+        .content {
+            padding: 50px 40px;
+        }
+        
+        .intro-text {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .intro-text h2 {
+            color: #1a2980;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .intro-text h2:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(to right, #26d0ce, transparent);
+            bottom: -10px;
+            left: 15%;
+        }
+        
+        .intro-text p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        .language-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .language-card {
+            width: 250px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .language-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px 20px;
+            color: white;
+        }
+        
+        .arabic .card-header {
+            background: linear-gradient(to right, #2E86C1, #5DADE2);
+        }
+        
+        .turkish .card-header {
+            background: linear-gradient(to right, #E30A17, #FF4B5C);
+        }
+        
+        .urdu .card-header {
+            background: linear-gradient(to right, #8E44AD, #BB8FCE);
+        }
+        
+        .english .card-header {
+            background: linear-gradient(to right, #28B463, #58D68D);
+        }
+        
+        .card-header i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .card-body {
+            padding: 25px 20px;
+        }
+        
+        .card-body p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(38, 208, 206, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(38, 208, 206, 0.4);
+            background: linear-gradient(to right, #0e1a5c, #1db9b7);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .arabic .btn {
+            background: linear-gradient(to right, #2E86C1, #5DADE2);
+            box-shadow: 0 5px 15px rgba(46, 134, 193, 0.3);
+        }
+        
+        .arabic .btn:hover {
+            background: linear-gradient(to right, #2874A6, #5499C7);
+            box-shadow: 0 8px 20px rgba(46, 134, 193, 0.4);
+        }
+        
+        .turkish .btn {
+            background: linear-gradient(to right, #E30A17, #FF4B5C);
+            box-shadow: 0 5px 15px rgba(227, 10, 23, 0.3);
+        }
+        
+        .turkish .btn:hover {
+            background: linear-gradient(to right, #c00914, #e63a4a);
+            box-shadow: 0 8px 20px rgba(227, 10, 23, 0.4);
+        }
+        
+        .urdu .btn {
+            background: linear-gradient(to right, #8E44AD, #BB8FCE);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+        }
+        
+        .urdu .btn:hover {
+            background: linear-gradient(to right, #7D3C98, #A569BD);
+            box-shadow: 0 8px 20px rgba(142, 68, 173, 0.4);
+        }
+        
+        .english .btn {
+            background: linear-gradient(to right, #28B463, #58D68D);
+            box-shadow: 0 5px 15px rgba(40, 180, 99, 0.3);
+        }
+        
+        .english .btn:hover {
+            background: linear-gradient(to right, #229954, #52BE80);
+            box-shadow: 0 8px 20px rgba(40, 180, 99, 0.4);
+        }
+        
+        .instructions {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            border-left: 5px solid #26d0ce;
+        }
+        
+        .instructions h3 {
+            color: #1a2980;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .instructions p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            background-color: #f0f5ff;
+            font-size: 0.9rem;
+            border-top: 1px solid #e6e6e6;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .company-logo {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .language-section {
+                gap: 20px;
+            }
+            
+            .language-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .intro-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="company-logo">
+                <i class="fas fa-industry"></i>
+                <span>Al Mutahida Packaging Co.</span>
+            </div>
+            
+           
+        </div>
+        
+        <div class="content">
+            <div class="intro-text">
+                <h2>Select Your Language</h2>
+              
+            </div>
+            
+            <div class="language-section">
+                <div class="language-card arabic">
+                    <div class="card-header">
+                        <i class="fas fa-language"></i>
+                        <h3>Arabic</h3>
+                    </div>
+                    <div class="card-body">
+                        
+                        <a href="arabicbooklet.pdf" target="_blank" class="btn">Open Handbook</a>
+                    </div>
+                </div>
+                
+                <div class="language-card turkish">
+                    <div class="card-header">
+                        <i class="fas fa-flag"></i>
+                        <h3>Turkish</h3>
+                    </div>
+                    <div class="card-body">
+                       
+                        <a href="turk.design.pdf" target="_blank" class="btn">Open Handbook</a>
+                    </div>
+                </div>
+                
+                <div class="language-card urdu">
+                    <div class="card-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Urdu</h3>
+                    </div>
+                    <div class="card-body">
+                      
+                        <a href="Urdu.design.pdf" target="_blank" class="btn">Open Handbook</a>
+                    </div>
+                </div>
+                
+                <div class="language-card english">
+                    <div class="card-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>English</h3>
+                    </div>
+                    <div class="card-body">
+                        
+                        <a href="englishbooklet.pdf" target="_blank" class="btn">Open Handbook</a>
+                    </div>
+                </div>
+            </div>
+            
+          
+        </div>
+        
+        <div class="footer">
+            <p>&copy;Al Mutahida Packaging Co.</p>
+            <p>Designed By: IT DEPARTMENT</p>
+        </div>
+    </div>
+</body>
+</html>
